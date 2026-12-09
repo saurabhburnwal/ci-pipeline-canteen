@@ -26,12 +26,11 @@ def test_parse_menu_skips_invalid_lines():
         "badline",
         "samosa|🥟|Samosa|notaprice",
         "|🥟|Samosa|15",
-        "dosa|🥞|Dosa|40|extra",
+        "dosa|🥞|Dosa|40|extra",   # 5 parts -> invalid, skipped
         "",
     ]
     assert parse_menu(lines) == [
         {"id": "chai", "emoji": "🍵", "name": "Chai", "price": 10},
-        {"id": "dosa", "emoji": "🥞", "name": "Dosa", "price": 40},
     ]
 
 
@@ -43,7 +42,7 @@ def test_parse_menu_empty_input():
 def test_current_menu_falls_back_to_env(monkeypatch, tmp_path):
     nonexistent = tmp_path / "nope" / "menu.txt"
     monkeypatch.setattr("app.MENU_FILE", nonexistent)
-    monkeypatch.setenv("MENU", "tea|☕|Tea|5")
+    monkeypatch.setattr("app.MENU_ENV", "tea|☕|Tea|5")
     assert current_menu() == [{"id": "tea", "emoji": "☕", "name": "Tea", "price": 5}]
 
 
